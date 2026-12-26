@@ -3,7 +3,6 @@
 Repository: `week4-assignment-clv`
 
 This project covers two exercises:
-- **Exercise 1 (Kaggle):** Retrieval-Augmented Generation (RAG) pipeline using the Bitext customer support dataset, `all-MiniLM-L6-v2`, FAISS, and `google/flan-t5-base`.
 - **Exercise 2 (Local + Claude Desktop):** Custom MCP server (`server.py`) exposing `organize_folder`, which categorizes files by filename and extension only (without reading file contents) and supports a `dry_run` preview mode.
 
 ---
@@ -15,28 +14,7 @@ week4-assignment-clv/
 ├── .venv/              # Local Python virtual environment (gitignored)
 ├── README.md
 ├── server.py           # Local MCP server (folder-organizer)
-└── client.py           # Optional local MCP client test script (if used)
 ```
-
----
-
-## Exercise 1: Retrieval-Augmented Generation (RAG) in Kaggle
-
-1. Open a new **Kaggle Notebook** (CPU or GPU).
-2. Install the required packages in the first cell:
-
-   ```python
-   !pip install -q datasets sentence-transformers faiss-cpu transformers torch accelerate
-   ```
-
-3. Run the pipeline cells in order:
-   - **Load & Clean:** Load `bitext/Bitext-customer-support-llm-chatbot-training-dataset` (`split="train"`), strip HTML/URLs/markdown, normalize whitespace, and filter to domain categories (e.g., `ORDER`, `REFUND`), deduplicating and capping to a manageable subset (e.g., `500` rows).
-   - **Chunk:** Split structured Q&A documents into overlapping chunks (`chunk_size=120`, `overlap=20`).
-   - **Embed:** Encode chunks with `sentence-transformers/all-MiniLM-L6-v2` (`normalize_embeddings=True`, `float32`).
-   - **Index:** Build a FAISS `IndexFlatIP` (cosine similarity on normalized vectors) and save artifacts to `/kaggle/working/`:
-     - `/kaggle/working/support_kb.faiss`
-     - `/kaggle/working/support_chunks.json`
-   - **Compare Baseline vs. RAG:** Retrieve top-`k` (`k=3`) chunks for a test query, build a grounded context prompt, generate answers with `google/flan-t5-base` (with and without retrieved context), and print `QUESTION`, `BASELINE (NO RAG)`, `RAG (MODEL + Knowledge Base)`, and `RETRIEVED CONTEXT`.
 
 ---
 
